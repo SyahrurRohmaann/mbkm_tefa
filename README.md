@@ -5,6 +5,7 @@ Aplikasi web untuk pendaftaran program Merdeka Belajar - Kampus Merdeka (MBKM) d
 ## Fitur
 
 ### ✨ Fitur Utama
+
 - **Login & Authentication**: Sistem autentikasi untuk mahasiswa dan admin
 - **Form Pendaftaran**: Form dengan validasi lengkap (Nama, NIM, Semester, Divisi)
 - **Dashboard Mahasiswa**: Menampilkan info mahasiswa yang terdaftar
@@ -13,6 +14,7 @@ Aplikasi web untuk pendaftaran program Merdeka Belajar - Kampus Merdeka (MBKM) d
 - **Dark/Light Mode**: Toggle tema gelap dan terang dengan penyimpanan preferensi
 
 ### 📋 Validasi Form
+
 - Nama: Minimal 3 karakter
 - NIM: Harus berupa angka dan unik
 - Semester: Hanya boleh semester 2, 4, atau 6
@@ -20,6 +22,7 @@ Aplikasi web untuk pendaftaran program Merdeka Belajar - Kampus Merdeka (MBKM) d
 - Password: Validasi Django default (minimal 8 karakter, tidak terlalu umum)
 
 ### 🎨 Design
+
 - Modern gradient UI dengan animasi halus
 - Responsive breakpoints untuk semua ukuran layar
 - Theme toggle (Light/Dark mode) dengan local storage
@@ -36,17 +39,20 @@ Aplikasi web untuk pendaftaran program Merdeka Belajar - Kampus Merdeka (MBKM) d
 ## Instalasi & Setup
 
 ### 1. Activate Virtual Environment
+
 ```bash
 # Windows
 .\venv\Scripts\activate
 ```
 
 ### 2. Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ### 3. Run Migrations
+
 ```bash
 python manage.py makemigrations
 python manage.py migrate
@@ -67,14 +73,16 @@ User.objects.create_superuser('[USERNAME]', [EMAIL_ADDRESS]', '[PASSWORD]')
 ```
 
 ### 5. Run Development Server
+
 ```bash
 python manage.py runserver
+```
 
 Aplikasi akan berjalan di: `http://127.0.0.1:8000/`
 
 ## Struktur Project
 
-```
+```bash
 Test MBKM/
 ├── config/                 # Project configuration
 │   ├── settings.py        # Django settings
@@ -105,32 +113,44 @@ Test MBKM/
 
 ### Untuk Mahasiswa
 
-1. **Registrasi**: 
+1. **Registrasi**:
+
    - Kunjungi halaman landing `/`
    - Klik "Daftar Sekarang"
    - Isi form dengan data lengkap
    - Username, Nama, NIM, Semester (2/4/6), Divisi, Password
 
-2. **Login**: 
+2. **Login**:
+
    - Gunakan username dan password yang telah dibuat
    - Setelah login, akan diarahkan ke dashboard mahasiswa
 
-3. **Dashboard**: 
+3. **Dashboard**:
    - Lihat informasi pendaftaran Anda
    - Nama, NIM, Semester, Divisi, Tanggal Daftar
 
 ### Untuk Admin
 
 1. **Create Admin Account**:
-   ```bash
-   python manage.py createsuperuser
-   ```
 
-2. **Login**: 
+```bash
+.\venv\Scripts\python.exe manage.py shell
+```
+
+```bash
+from django.contrib.auth.models import User
+```
+
+```bash
+User.objects.create_superuser('[USERNAME]', [EMAIL_ADDRESS]', '[PASSWORD]')
+```
+
+2. **Login**:
+
    - Login menggunakan akun superuser
    - Akan otomatis diarahkan ke dashboard admin
 
-3. **Monitoring**: 
+3. **Monitoring**:
    - Lihat semua pendaftar
    - Filter berdasarkan semester
    - Search berdasarkan nama, NIM, atau divisi
@@ -138,7 +158,8 @@ Test MBKM/
 
 ### Django Admin Panel
 
-Akses admin panel di: `http://127.0.0.1:8000/django-admin/`
+Akses admin panel di: `http://127.0.0.1:8000/admin/`
+
 - Manage users
 - CRUD operations untuk data Mahasiswa
 - View pendaftar dengan filter dan search
@@ -146,6 +167,7 @@ Akses admin panel di: `http://127.0.0.1:8000/django-admin/`
 ## Database Schema
 
 ### Model: Mahasiswa
+
 - `user` (OneToOneField ke User)
 - `nama` (CharField, max 200)
 - `nim` (CharField, unique, harus angka)
@@ -154,6 +176,7 @@ Akses admin panel di: `http://127.0.0.1:8000/django-admin/`
 - `tanggal_daftar` (DateTimeField, auto)
 
 ### SQL Schema
+
 ```sql
 CREATE TABLE apps_mahasiswa (
     id INTEGER PRIMARY KEY,
@@ -178,6 +201,7 @@ CREATE TABLE apps_mahasiswa (
 ## Responsive Design
 
 Layout otomatis menyesuaikan untuk:
+
 - **Desktop**: Full grid layout, semua fitur visible
 - **Tablet**: 2-column grid, compact navigation
 - **Mobile**: Single column, stacked layout, full-width buttons
@@ -194,6 +218,7 @@ Layout otomatis menyesuaikan untuk:
 ### Landing Page Content
 
 Edit file `apps/templates/landing.html` untuk mengisi konten:
+
 - Deskripsi program MBKM
 - Program yang tersedia
 - Keuntungan
@@ -205,6 +230,7 @@ Edit file `apps/templates/landing.html` untuk mengisi konten:
 ### Styling
 
 Semua styling ada di inline CSS dalam templates. Untuk centralized CSS:
+
 1. Buat file di `apps/static/css/style.css`
 2. Load di `base.html` dengan `{% load static %}`
 3. Include dengan `<link rel="stylesheet" href="{% static 'css/style.css' %}">`
@@ -214,6 +240,7 @@ Semua styling ada di inline CSS dalam templates. Untuk centralized CSS:
 Untuk deployment ke production:
 
 1. Update `settings.py`:
+
    ```python
    DEBUG = False
    ALLOWED_HOSTS = ['yourdomain.com']
@@ -222,6 +249,7 @@ Untuk deployment ke production:
 2. Ganti database dari SQLite ke PostgreSQL/MySQL
 
 3. Setup static files:
+
    ```bash
    python manage.py collectstatic
    ```
@@ -233,18 +261,22 @@ Untuk deployment ke production:
 ## Troubleshooting
 
 ### Error: ModuleNotFoundError: No module named 'django'
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ### Migrasi tidak terbuat otomatis
+
 ```bash
 python manage.py makemigrations apps
 python manage.py migrate
 ```
 
 ### Static files tidak load
+
 Pastikan:
+
 - `STATICFILES_DIRS` di settings.py sudah benar
 - Path static files benar
 - `{% load static %}` di template
@@ -252,6 +284,7 @@ Pastikan:
 ## Kontribusi
 
 Konten landing page masih berupa template. Silakan isi dengan:
+
 - Informasi program MBKM institusi Anda
 - Timeline pendaftaran
 - Persyaratan spesifik
@@ -260,3 +293,7 @@ Konten landing page masih berupa template. Silakan isi dengan:
 ## License
 
 Project ini dibuat untuk keperluan pendidikan dan administrasi program MBKM.
+
+```
+
+```

@@ -2,104 +2,9 @@
 
 {% block title %}Login - MBKM{% endblock %}
 
+{% load static %}
 {% block extra_css %}
-<style>
-  .login-container {
-    max-width: 450px;
-    margin: 3rem auto;
-    background-color: var(--bg-secondary);
-    padding: 2rem;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-  }
-
-  .login-container h2 {
-    text-align: center;
-    margin-bottom: 2rem;
-    color: var(--primary-color);
-  }
-
-  .form-group {
-    margin-bottom: 1.5rem;
-  }
-
-  .form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-    color: var(--text-primary);
-  }
-
-  .form-input {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid var(--border-color);
-    border-radius: 5px;
-    font-size: 1rem;
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    transition: border-color 0.3s;
-  }
-
-  .form-input:focus {
-    outline: none;
-    border-color: var(--primary-color);
-  }
-
-  .submit-btn {
-    width: 100%;
-    padding: 0.75rem;
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    border-radius: 5px;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s;
-  }
-
-  .submit-btn:hover {
-    background-color: var(--primary-hover);
-  }
-
-  .submit-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-
-  .register-link {
-    text-align: center;
-    margin-top: 1rem;
-    color: var(--text-secondary);
-  }
-
-  .register-link a {
-    color: var(--primary-color);
-    text-decoration: none;
-  }
-
-  .register-link a:hover {
-    text-decoration: underline;
-  }
-
-  .user-type-info {
-    background-color: var(--bg-primary);
-    padding: 1rem;
-    border-radius: 5px;
-    margin-bottom: 1.5rem;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    border: 1px solid var(--border-color);
-  }
-
-  @media (max-width: 768px) {
-    .login-container {
-      margin: 1rem;
-      padding: 1.5rem;
-    }
-  }
-</style>
+<link rel="stylesheet" href="{% static 'css/auth.css' %}" />
 {% endblock %} {% block content %}
 <div class="login-container">
   <h2>Login</h2>
@@ -132,11 +37,7 @@
   </div>
 </div>
 
-<script>
-  document.getElementById("loginForm").addEventListener("submit", function (e) {
-    const submitBtn = this.querySelector(".submit-btn");
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Login...";
-  });
-</script>
+{% block extra_js %}
+<script src="{% static 'js/auth.js' %}"></script>
+{% endblock %}
 {% endblock %}
