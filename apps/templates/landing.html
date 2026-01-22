@@ -1,0 +1,255 @@
+{% extends 'base.html' %}
+
+{% block title %}MBKM - Beranda{% endblock %}
+
+{% block extra_css %}
+<style>
+  .hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: 15px;
+    margin-bottom: 3rem;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shimmer 3s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      left: -100%;
+    }
+
+    100% {
+      left: 100%;
+    }
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+
+  .btn-primary {
+    background-color: white;
+    color: var(--primary-color);
+    font-weight: 700;
+    box-shadow: var(--shadow-md);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+  }
+
+  .btn-secondary:hover {
+    background-color: white;
+    color: var(--primary-color);
+  }
+
+  .info-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .info-card {
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+  }
+
+  .info-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .info-card p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  .about-section {
+    background-color: var(--bg-secondary);
+    padding: 3rem 2rem;
+    border-radius: 10px;
+    margin-bottom: 3rem;
+    border: 1px solid var(--border-color);
+  }
+
+  .about-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+  }
+
+  .about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2rem;
+    }
+
+    .hero p {
+      font-size: 1rem;
+    }
+
+    .info-section {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+    }
+
+    .btn {
+      width: 100%;
+    }
+  }
+</style>
+{% endblock %} {% block content %}
+<div class="hero">
+  <h1>Program MBKM</h1>
+  <p>Merdeka Belajar - Kampus Merdeka</p>
+  <div class="cta-buttons">
+    <a href="{% url 'register' %}" class="btn btn-primary">Daftar Sekarang</a>
+  </div>
+</div>
+
+<div class="about-section">
+  <h2>Tentang MBKM</h2>
+  <div class="about-content">
+    <p>Teaching Factory JTI Innovation menyediakan dua jenis program magang: Magang MBKM khusus Mahasiswa Polije dan
+      Magang Freelance.</p>
+    <p>Kedua program ini dirancang untuk memberikan pengalaman kerja nyata dan keterampilan praktis yang relevan dengan
+      kebutuhan industri.</p>
+  </div>
+</div>
+
+<div class="info-section">
+  <div class="info-card">
+    <h3>Program Tersedia</h3>
+    <p>Berikut adalah program yang tersedia:</p>
+    <ul>
+      <br>
+      <li>Magang MBKM (Merdeka Belajar Kampus Merdeka)</li>
+      <li>Magang Freelance</li>
+    </ul>
+  </div>
+
+  <div class="info-card">
+    <h3>Keuntungan</h3>
+    <p>Berikut adalah Keuntungan mengikuti program:</p>
+    <ul>
+      <li>Kesempatan untuk bekerja langsung dengan profesional di bidang terkait.</li>
+      <li>Mendapatkan pengalaman kerja nyata dan keterampilan praktis yang relevan dengan kebutuhan industri.</li>
+      <li>Membangun jaringan profesional yang berharga untuk karir masa depan.</li>
+    </ul>
+  </div>
+
+  <div class="info-card">
+    <h3>Persyaratan</h3>
+    <p>[ISI DENGAN PERSYARATAN PENDAFTARAN]</p>
+    <ul>
+      <li>Mahasiswa aktif semester 2, 4, atau 6</li>
+      <li>Memiliki IPK minimal 3.00</li>
+      <li>Mengisi form pendaftaran online</li>
+
+    </ul>
+  </div>
+</div>
+
+<div class="info-section">
+  <div class="info-card">
+    <h3>Timeline</h3>
+    <p>Timeline Magang Berdampak TEFA Batch 6</p>
+    <ul>
+      <li>Pendaftaran: 5 – 20 Januari 2026</li>
+      <li>Seleksi: 22 – 23 Januari 2026</li>
+      <li>Wawancara: 26 Januari 2026</li>
+      <li>Pengumuman: 28 – 30 Januari 2026</li>
+    </ul>
+  </div>
+
+  <div class="info-card">
+    <h3>Kontak</h3>
+    <p>Hubungi Kami</p>
+    <ul>
+      <li>Contact Person : +62 851-8300-2639</li>
+      <li>Website : jtinova.com</li>
+      <li>Instagram : @jtinova</li>
+    </ul>
+  </div>
+
+  <div class="info-card">
+    <h3>FAQ</h3>
+    <p>Pertanyaan yang sering ditanyakan</p>
+    <ul>
+      <li href="{% url 'register' %}">Bagaimana saya bisa mendaftar?</li>
+      <li href="{% url 'register' %}">Bagaimana saya bisa mengikuti program ini?</li>
+      <li href="{% url 'register' %}">Bagaimana saya bisa mengikuti program ini?</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}
