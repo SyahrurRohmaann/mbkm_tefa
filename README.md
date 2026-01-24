@@ -3,7 +3,10 @@
 Aplikasi web untuk pendaftaran program Merdeka Belajar - Kampus Merdeka (MBKM) dengan fitur lengkap.
 Video Website : https://drive.google.com/drive/u/0/folders/1Pt00QpJm4Q_AezYOqE19-yYmj4dhFILG
 
-[![Tonton Video Tutorial](https://img.youtube.com)](https://www.youtube.com/watch?v=G99794W2tO8)
+
+
+https://github.com/user-attachments/assets/3ef9e1ad-2277-43a5-83e6-6a78f4d8e781
+
 
 
 
